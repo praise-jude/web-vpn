@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Logo from "../Logo";
+import InstallApp from "../InstallApp";
 import { api, tokenStore, type User } from "@/lib/api";
 
 const input = "w-full f-regular text-sm text-white placeholder:text-white/40 bg-white/6 rounded-xl py-3 px-3.5 mb-2.5 outline-none";
@@ -42,11 +43,9 @@ export default function AuthScreen({ onSignedIn }: { onSignedIn: (user: User) =>
           <Logo size={72} />
           <p className="f-extrabold text-xl text-white mt-3">ROYAL-VPN</p>
           <p className="f-regular text-[13px] text-white/60 mt-1">{signUp ? "Create your account" : "Welcome back. Sign in"}</p>
-          <p className="f-regular text-xs text-white/40 mt-3 text-center">
-            Fast, private VPN for Android, made in Nigeria.{" "}
-            <a href="https://royalmancloud.com/royal-vpn" className="text-royal-orange underline">Get the app</a>
-          </p>
+          <p className="f-regular text-xs text-white/40 mt-3 text-center">Fast, private VPN for Android, made in Nigeria.</p>
         </div>
+        <InstallApp className="mb-5" />
         <input className={input} type="email" required autoComplete="email" placeholder="you@example.com" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <input
           className={input}

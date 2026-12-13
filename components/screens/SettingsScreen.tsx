@@ -128,6 +128,7 @@ export default function SettingsScreen({
       </div>
 
       <div className="bg-white/5 rounded-2xl overflow-hidden mb-4">
+        <Row icon="download" label="Install Android app" href="/download" />
         <Row icon="bell" label="Notifications" onClick={onOpenNotifications} badge={unreadNotifCount} />
         <Row icon="crown" label="Invite friends" onClick={() => open("invite")} />
         {user.isAdmin && <Row icon="server" label="Server control centre" href={`${API_ORIGIN}/control`} />}

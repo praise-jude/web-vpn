@@ -2,6 +2,7 @@
 
 import Icon from "../Icon";
 import Logo from "../Logo";
+import InstallApp from "../InstallApp";
 import { colors } from "@/lib/theme";
 import type { AppRelease, IpCheck } from "@/lib/api";
 import type { IconName } from "@/lib/data";
@@ -102,6 +103,8 @@ export default function HomeScreen({
           </p>
         )}
       </div>
+
+      <InstallApp className="mb-3.5" />
 
       <button onClick={onGoServers} className="w-full flex items-center gap-3 bg-white/6 rounded-2xl p-4 mb-3.5 text-left">
         <Icon name="globe" size={19} color={colors.orange} className="w-[22px] shrink-0" />
