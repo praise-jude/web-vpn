@@ -1,6 +1,7 @@
 "use client";
 
 import Icon from "./Icon";
+import Logo from "./Logo";
 import { tabsDef } from "@/lib/data";
 import { colors } from "@/lib/theme";
 
@@ -21,7 +22,7 @@ export default function Sidebar({
     <div className="royal-sidebar w-[240px] shrink-0 flex-col justify-between bg-white/4 border-r border-white/8 py-6 px-4">
       <div>
         <div className="flex items-center gap-2.5 px-2 mb-7">
-          <Icon name="shield-halved" size={22} color={colors.orange} />
+          <Logo size={32} />
           <span className="f-extrabold text-base text-white tracking-wide">ROYAL-VPN</span>
         </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Icon from "../Icon";
+import Logo from "../Logo";
 import { colors } from "@/lib/theme";
 import type { AppRelease, IpCheck } from "@/lib/api";
 import type { IconName } from "@/lib/data";
@@ -62,7 +63,7 @@ export default function HomeScreen({
     <div className="px-5">
       <div className="royal-home-header flex items-center justify-between mb-5">
         <div className="royal-home-brand flex items-center gap-2.5">
-          <Icon name="shield-halved" size={20} color={colors.orange} />
+          <Logo size={30} />
           <h1 className="f-extrabold text-[19px] tracking-wide text-white">ROYAL-VPN</h1>
         </div>
         <div className="flex items-center gap-1.5 bg-white/6 rounded-full py-1.5 px-2.5">

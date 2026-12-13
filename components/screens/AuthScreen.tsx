@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Icon from "../Icon";
+import Logo from "../Logo";
 import { api, tokenStore, type User } from "@/lib/api";
-import { colors } from "@/lib/theme";
 
 const input = "w-full f-regular text-sm text-white placeholder:text-white/40 bg-white/6 rounded-xl py-3 px-3.5 mb-2.5 outline-none";
 
@@ -40,7 +39,7 @@ export default function AuthScreen({ onSignedIn }: { onSignedIn: (user: User) =>
     <div className="h-full overflow-y-auto flex flex-col items-center justify-center px-8">
       <form onSubmit={submit} className="w-full max-w-[360px]">
         <div className="flex flex-col items-center mb-7">
-          <Icon name="shield-halved" size={36} color={colors.orange} />
+          <Logo size={72} />
           <h1 className="f-extrabold text-xl text-white mt-3">ROYAL-VPN</h1>
           <p className="f-regular text-[13px] text-white/60 mt-1">{signUp ? "Create your account" : "Welcome back. Sign in"}</p>
         </div>
