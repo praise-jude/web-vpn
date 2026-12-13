@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import TabBar from "./TabBar";
 import Sidebar from "./Sidebar";
-import Icon from "./Icon";
+import Logo from "./Logo";
 import AuthScreen from "./screens/AuthScreen";
 import HomeScreen from "./screens/HomeScreen";
 import ServersScreen from "./screens/ServersScreen";
@@ -39,7 +39,8 @@ function readStored<T>(key: string, fallback: T): T {
   }
 }
 
-export default function RoyalVpnApp() {
+// intro: shown under the sign-in form (and in the page before scripts run); never once signed in.
+export default function RoyalVpnApp({ intro }: { intro: React.ReactNode }) {
   // undefined while the stored session is being checked, null when signed out.
   const [user, setUser] = useState<User | null | undefined>(undefined);
   const [sessionError, setSessionError] = useState("");
@@ -239,10 +240,17 @@ export default function RoyalVpnApp() {
 
   if (appLockEnabled && appLockSupported && !unlocked) return <AppLockScreen onUnlock={unlock} error={lockError} />;
 
+  const signedOutPage = (top: React.ReactNode) => (
+    <div className="h-full overflow-y-auto">
+      {top}
+      {intro}
+    </div>
+  );
+
   if (user === undefined) {
-    return (
-      <div className="h-full flex flex-col items-center justify-center gap-4 px-8">
-        <Icon name="shield-halved" size={36} color={colors.orange} />
+    return signedOutPage(
+      <div className="min-h-full flex flex-col items-center justify-center gap-4 px-8">
+        <Logo size={56} />
         <p className="f-regular text-[13px] text-white/60 text-center">{sessionError || "Loading…"}</p>
         {sessionError && (
           <button onClick={restore} className="bg-royal-orange rounded-full py-2.5 px-6">
@@ -252,7 +260,7 @@ export default function RoyalVpnApp() {
       </div>
     );
   }
-  if (user === null) return <AuthScreen onSignedIn={setUser} />;
+  if (user === null) return signedOutPage(<AuthScreen onSignedIn={setUser} />);
 
   const planLabel = `${user.planName.toUpperCase()} ${user.lifetime ? "LIFETIME" : user.trial ? "TRIAL" : "PLAN"}`;
   const protectedState = check ? check.protected : null;

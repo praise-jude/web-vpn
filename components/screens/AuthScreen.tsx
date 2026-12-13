@@ -36,11 +36,11 @@ export default function AuthScreen({ onSignedIn }: { onSignedIn: (user: User) =>
   }
 
   return (
-    <div className="h-full overflow-y-auto flex flex-col items-center justify-center px-8">
+    <div className="min-h-full flex flex-col items-center justify-center px-8 py-8">
       <form onSubmit={submit} className="w-full max-w-[360px]">
         <div className="flex flex-col items-center mb-7">
           <Logo size={72} />
-          <h1 className="f-extrabold text-xl text-white mt-3">ROYAL-VPN</h1>
+          <p className="f-extrabold text-xl text-white mt-3">ROYAL-VPN</p>
           <p className="f-regular text-[13px] text-white/60 mt-1">{signUp ? "Create your account" : "Welcome back. Sign in"}</p>
           <p className="f-regular text-xs text-white/40 mt-3 text-center">
             Fast, private VPN for Android, made in Nigeria.{" "}
