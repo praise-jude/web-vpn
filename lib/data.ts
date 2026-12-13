@@ -74,7 +74,29 @@ export interface Server {
   load: number | null;
   packetLoss: number;
   jitter: number;
+  tier?: "free" | "vip" | "dedicated";
+  maintenance?: { from: string; until: string | null; note: string | null } | null;
 }
+
+/** Region chip for servers added after this build, by country. */
+export const countryRegionMap: Record<string, string> = {
+  "United States": "americas",
+  Canada: "americas",
+  Brazil: "americas",
+  "United Kingdom": "europe",
+  Germany: "europe",
+  France: "europe",
+  Netherlands: "europe",
+  Nigeria: "africa",
+  Ghana: "africa",
+  Kenya: "africa",
+  "South Africa": "africa",
+  Singapore: "asia",
+  India: "asia",
+  Japan: "asia",
+  "United Arab Emirates": "middleEast",
+  Australia: "oceania",
+};
 
 export interface Region {
   key: string;

@@ -12,13 +12,11 @@ type TestState = Record<string, ReachabilityResult & { testing: boolean }>;
 
 export default function TradingConnectionTestScreen({
   services,
-  vpnServerLabel,
-  protocolLabel,
+  routeLabel,
   onBack,
 }: {
   services: TrustedService[];
-  vpnServerLabel: string;
-  protocolLabel: string;
+  routeLabel: string;
   onBack: () => void;
 }) {
   const [results, setResults] = useState<TestState>({});
@@ -47,7 +45,7 @@ export default function TradingConnectionTestScreen({
       <div className="px-5 pb-6">
         <div className="bg-white/6 rounded-2xl p-3.5 mb-3">
           <p className="f-regular text-xs text-white/60">
-            Route: <span className="f-medium text-white">{vpnServerLabel}</span> · {protocolLabel}
+            Testing over: <span className="f-medium text-white">{routeLabel}</span>
           </p>
         </div>
 
@@ -55,7 +53,7 @@ export default function TradingConnectionTestScreen({
           <Icon name="circle-info" size={13} color="rgba(255,255,255,0.6)" className="mt-0.5 shrink-0" />
           <p className="f-regular text-[11px] text-white/60 leading-[16px]">
             Some sites limit this kind of background check as their own security measure. If a service shows Unreachable here
-            but opens fine when you visit it directly, that&apos;s the likely reason — not a sign Royal-VPN is blocking it.
+            but opens fine when you visit it directly, that&apos;s the likely reason — not a sign the site is down.
           </p>
         </div>
 

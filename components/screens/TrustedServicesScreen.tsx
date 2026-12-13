@@ -17,23 +17,21 @@ export interface TrustedServiceAuditEntry {
 
 export default function TrustedServicesScreen({
   services,
-  allowDuringReconnect,
   auditLog,
   onBack,
   onToggleService,
   onRemoveService,
   onAddService,
-  onToggleReconnectPolicy,
   onOpenTest,
 }: {
   services: TrustedService[];
-  allowDuringReconnect: boolean;
+
   auditLog: TrustedServiceAuditEntry[];
   onBack: () => void;
   onToggleService: (id: string) => void;
   onRemoveService: (id: string) => void;
   onAddService: (name: string, domain: string, includeSubdomains: boolean) => void;
-  onToggleReconnectPolicy: () => void;
+
   onOpenTest: () => void;
 }) {
   const [confirmRemoveId, setConfirmRemoveId] = useState<string | null>(null);
@@ -74,8 +72,8 @@ export default function TrustedServicesScreen({
         <div className="flex items-start gap-2.5 bg-white/6 rounded-2xl p-3.5 mb-4">
           <Icon name="circle-info" size={14} color="rgba(255,255,255,0.6)" className="mt-0.5 shrink-0" />
           <p className="f-regular text-xs text-white/60 leading-[17px]">
-            These preferences keep the domains below reachable while Royal-VPN is connected. They don&apos;t change how the rest of
-            your traffic is protected — everything else still goes through the normal Royal-VPN tunnel.
+            Keep a list of the sites you trade on and check that they are reachable from your current connection. This list
+            doesn&apos;t change how your traffic is routed.
           </p>
         </div>
 
@@ -185,16 +183,6 @@ export default function TrustedServicesScreen({
           <Icon name="chevron-right" size={12} color="rgba(255,255,255,0.3)" />
         </button>
 
-        <div className="flex items-center justify-between bg-white/5 rounded-2xl py-3.5 px-4 mb-5">
-          <div className="flex-1 pr-3">
-            <p className="f-semibold text-sm text-white">Allow trusted services during VPN reconnect</p>
-            <p className="f-regular text-[11px] text-white/45 mt-1 leading-[15px]">
-              With Kill Switch on, a dropped VPN normally blocks everything. Enabling this lets only the services above use a
-              fallback route while Royal-VPN reconnects — everything else stays blocked.
-            </p>
-          </div>
-          <Toggle value={allowDuringReconnect} onToggle={onToggleReconnectPolicy} />
-        </div>
 
         {auditLog.length > 0 && (
           <>

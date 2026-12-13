@@ -1,6 +1,5 @@
-import { serverRegionMap, type Server } from "./data";
-
-const API_BASE = "https://royal-vpn-api-production.up.railway.app";
+import { api } from "./api";
+import { serverRegionMap, countryRegionMap, type Server } from "./data";
 
 interface RawServer {
   id: string;
@@ -12,14 +11,14 @@ interface RawServer {
   status: string;
   pingMs: number | null;
   loadPct: number | null;
+  tier?: Server["tier"];
+  maintenance?: Server["maintenance"];
 }
 
 export async function fetchServers(): Promise<Server[]> {
-  const res = await fetch(`${API_BASE}/servers`);
-  if (!res.ok) throw new Error("Failed to load servers.");
-  const data = await res.json();
-  const raw: RawServer[] = data.servers || [];
-  return raw.map((sv) => ({
+  // Signed-in requests also list dedicated servers assigned to the account.
+  const data = await api<{ servers: RawServer[] }>("/servers");
+  return (data.servers || []).map((sv) => ({
     id: sv.id,
     city: sv.city,
     country: sv.country,
@@ -27,7 +26,9 @@ export async function fetchServers(): Promise<Server[]> {
     vip: sv.vip,
     live: sv.live,
     status: sv.status,
-    region: serverRegionMap[sv.id] || "other",
+    tier: sv.tier,
+    maintenance: sv.maintenance,
+    region: serverRegionMap[sv.id] || countryRegionMap[sv.country] || "other",
     ping: sv.pingMs,
     load: sv.loadPct,
     packetLoss: 0,
