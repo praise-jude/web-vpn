@@ -42,6 +42,10 @@ export default function AuthScreen({ onSignedIn }: { onSignedIn: (user: User) =>
           <Logo size={72} />
           <h1 className="f-extrabold text-xl text-white mt-3">ROYAL-VPN</h1>
           <p className="f-regular text-[13px] text-white/60 mt-1">{signUp ? "Create your account" : "Welcome back. Sign in"}</p>
+          <p className="f-regular text-xs text-white/40 mt-3 text-center">
+            Fast, private VPN for Android, made in Nigeria.{" "}
+            <a href="https://royalmancloud.com/royal-vpn" className="text-royal-orange underline">Get the app</a>
+          </p>
         </div>
         <input className={input} type="email" required autoComplete="email" placeholder="you@example.com" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <input
