@@ -30,21 +30,18 @@ export default function SecurityScreen({
   return (
     <div className="px-5 pb-6">
       <h1 className="f-extrabold text-[25px] text-white mb-1">Security Center</h1>
-      <p className="f-regular text-[13px] text-white/50 mb-[18px]">What this browser can check</p>
+      <p className="f-regular text-[13px] text-white/50 mb-[18px]">Keep your account and connection safe</p>
 
-      <div className="flex items-center gap-3 bg-white/6 rounded-2xl p-4 mb-2.5">
-        <Icon
-          name={protectedState ? "circle-check" : protectedState === false ? "circle-xmark" : "circle-question"}
-          size={20}
-          color={protectedState ? colors.green : protectedState === false ? colors.red : colors.yellow}
-        />
-        <div>
-          <p className="f-semibold text-sm text-white">
-            {protectedState ? "Using a Royal-VPN server" : protectedState === false ? "Not using a Royal-VPN server" : "Not checked"}
-          </p>
-          <p className="f-regular text-[11px] text-white/45 mt-0.5">Based on your public IP address. It doesn&apos;t test for DNS or IPv6 leaks.</p>
+      {/* Only good news: a browser can't run the VPN, so "not protected" would read as a fault to customers. */}
+      {protectedState && (
+        <div className="flex items-center gap-3 bg-white/6 rounded-2xl p-4 mb-2.5">
+          <Icon name="circle-check" size={20} color={colors.green} />
+          <div>
+            <p className="f-semibold text-sm text-white">Using a Royal-VPN server</p>
+            <p className="f-regular text-[11px] text-white/45 mt-0.5">Based on your public IP address. It doesn&apos;t test for DNS or IPv6 leaks.</p>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="flex items-center justify-between bg-white/5 rounded-2xl py-3.5 px-4 mb-2.5">
         <div className="flex items-center gap-3 flex-1 min-w-0">
