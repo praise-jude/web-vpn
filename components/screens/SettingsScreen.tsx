@@ -130,7 +130,7 @@ export default function SettingsScreen({
       <div className="bg-white/5 rounded-2xl overflow-hidden mb-4">
         <Row icon="bell" label="Notifications" onClick={onOpenNotifications} badge={unreadNotifCount} />
         <Row icon="crown" label="Invite friends" onClick={() => open("invite")} />
-        {user.isAdmin && <Row icon="server" label="Server control centre" href={API_ORIGIN} />}
+        {user.isAdmin && <Row icon="server" label="Server control centre" href={`${API_ORIGIN}/control`} />}
         <Row icon="lock" label="Change password" onClick={() => open("password")} />
         <Row icon="circle-question" label="Help & WhatsApp support" onClick={() => open("help")} />
         <Row icon="headset" label="Email support" href={`mailto:${SUPPORT_EMAIL}?subject=Royal-VPN%20support`} />
