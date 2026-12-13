@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import HelpPanel from "../HelpPanel";
 import Icon from "../Icon";
 import RmButton from "../RmButton";
 import { api, API_ORIGIN, type User } from "@/lib/api";
@@ -53,7 +54,7 @@ export default function SettingsScreen({
   onOpenNotifications: () => void;
   onSignOut: () => void;
 }) {
-  const [panel, setPanel] = useState<"password" | "delete" | "invite" | null>(null);
+  const [panel, setPanel] = useState<"password" | "delete" | "invite" | "help" | null>(null);
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [message, setMessage] = useState("");
@@ -131,11 +132,13 @@ export default function SettingsScreen({
         <Row icon="crown" label="Invite friends" onClick={() => open("invite")} />
         {user.isAdmin && <Row icon="server" label="Server control centre" href={API_ORIGIN} />}
         <Row icon="lock" label="Change password" onClick={() => open("password")} />
-        <Row icon="headset" label="Royal Support" href={`mailto:${SUPPORT_EMAIL}?subject=Royal-VPN%20support`} />
+        <Row icon="circle-question" label="Help & WhatsApp support" onClick={() => open("help")} />
+        <Row icon="headset" label="Email support" href={`mailto:${SUPPORT_EMAIL}?subject=Royal-VPN%20support`} />
         <Row icon="shield-halved" label="Privacy policy" href={PRIVACY_URL} />
         <Row icon="trash" label="Delete account" onClick={() => open("delete")} />
       </div>
 
+      {panel === "help" && <HelpPanel />}
       {panel === "invite" && (
         <div className="bg-white/5 rounded-2xl p-4 mb-4">
           {invite ? (
