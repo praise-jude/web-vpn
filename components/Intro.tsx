@@ -13,7 +13,7 @@ const business = {
   logo: "https://royal-vpn.royalmancloud.com/icon-512.png",
   email: EMAIL,
   telephone: "+2348036305562",
-  address: { "@type": "PostalAddress", addressLocality: "Abuja", addressCountry: "NG" },
+  address: { "@type": "PostalAddress", streetAddress: "Angwan Lamu Junction, vi und Ado", addressLocality: "Karu", addressRegion: "Nasarawa State", addressCountry: "NG" },
   contactPoint: { "@type": "ContactPoint", contactType: "customer support", telephone: "+2348036305562", email: EMAIL },
 };
 
@@ -72,7 +72,7 @@ export default function Intro() {
 
       <h2 className={h2}>Talk to us</h2>
       <p className={p}>
-        Royal-VPN is run by Royalman Digital Concepts (CAC BN 8040965), Abuja, Nigeria. Message us on{" "}
+        Royal-VPN is run by Royalman Digital Concepts (CAC BN 8040965). Office: Angwan Lamu Junction, vi und Ado, Karu, Nasarawa State, Nigeria. Message us on{" "}
         <a className={link} href={WHATSAPP_URL}>
           WhatsApp
         </a>{" "}
